@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Parallax — Token radar</title>
+<link rel="stylesheet" href="style.css">
+<body>
+<header><nav>
+  <a class="brand" href="index.html"><svg width="38" height="38" viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="3.5" transform="rotate(-38 20 20)"><ellipse cx="20" cy="15" rx="17" ry="8"/><path d="M3 15v9a17 8 0 0 0 34 0v-9M3 20a17 8 0 0 0 34 0"/></g></svg>Parallax</a>
+  <span class="product">Token radar</span><span class="date" id="date"></span>
+  <button id="method"><span data-icon="book"></span>Methodology</button>
+</nav></header>
+<main id="home">
+  <section class="hero"><canvas aria-hidden="true"></canvas><div id="stats"></div></section>
+  <button id="calibration"></button>
+  <div class="line heading"><h1>Launch board</h1><span id="count" aria-live="polite"></span><button id="reset" hidden>Clear filters</button>
+    <label class="sort"><span data-icon="sort"></span><select id="sort" aria-label="Sort by"><option value="rank">Rank</option><option value="value">Implied value</option><option value="tvl">TVL</option><option value="growth">7d growth</option><option value="priority">Farm priority</option></select></label>
+  </div>
+  <div class="controls">
+    <label class="search"><span data-icon="search"></span><input type="search" id="q" aria-label="Search protocols" placeholder="Search protocols…"><kbd>/</kbd></label>
+    <label><span data-icon="grid"></span><select id="cat" aria-label="Category"><option value="">All categories</option></select></label>
+    <label><span data-icon="layers"></span><select id="chain" aria-label="Chain"><option value="">All chains</option></select></label>
+    <label><span data-icon="filter"></span><select id="min" aria-label="Minimum TVL"><option value="">Min TVL</option><option value="10">$10M+</option><option value="25">$25M+</option><option value="50">$50M+</option><option value="100">$100M+</option><option value="500">$500M+</option></select></label>
+    <button id="watch" aria-pressed="false"><span data-icon="star"></span>Watchlist only<i></i></button>
+  </div>
+  <div class="scroll"><table aria-label="Protocols ranked by implied value"><thead><tr>
+    <th><button data-sort="rank">#</button></th><th>Protocol</th><th>Category</th><th>Chains</th>
+    <th><button data-sort="tvl">TVL</button></th><th><button data-sort="growth">7d TVL</button></th><th>Peer ×</th>
+    <th><button data-sort="value">Implied value</button></th><th><button data-sort="priority">Farm priority</button></th><th>Capital</th><th></th>
+  </tr></thead><tbody></tbody></table></div>
+  <div id="empty" hidden>No matches. Try another chain or <button>clear all filters</button>.</div>
+</main>
+<main id="detail" hidden></main>
+<dialog aria-labelledby="modelTitle"><div id="guide"></div></dialog>
+<script src="../data.js"></script><script src="app.js"></script>
+</body></html>
